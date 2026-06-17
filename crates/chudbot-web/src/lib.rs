@@ -1480,11 +1480,9 @@ mod tests {
         assert!(meta.contains(
             r#"<meta property="og:url" content="https://chudbot.example.com/c/0626e4d2-d41f-44ea-aa7f-45489b48955c">"#
         ));
-        assert!(
-            meta.contains(
-                r#"<meta property="og:image" content="https://chudbot.example.com/og-image">"#
-            )
-        );
+        assert!(meta.contains(
+            r#"<meta property="og:image" content="https://chudbot.example.com/og-image">"#
+        ));
         assert!(meta.contains(r##"<meta name="theme-color" content="#5b6cff">"##));
     }
 

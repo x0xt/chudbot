@@ -2500,7 +2500,7 @@ where
                 message.content
             ),
         ));
-        let agent = self.system_agent(&agent_config);
+        let agent = self.system_agent(agent_config);
         let run = match agent.run(transcript).await {
             Ok(run) => run,
             Err(error) => {
@@ -2621,7 +2621,7 @@ where
         );
         let mut transcript = Transcript::new();
         transcript.push(TranscriptTurn::text(TurnRole::User, user_text));
-        let agent_runtime = self.system_agent(&agent);
+        let agent_runtime = self.system_agent(agent);
         let run = agent_runtime
             .run(transcript)
             .await
@@ -4699,6 +4699,7 @@ struct PersistentVideoGeneratorTool<G, M, S> {
 }
 
 impl<G, M, S> PersistentVideoGeneratorTool<G, M, S> {
+    #[allow(clippy::too_many_arguments)]
     fn new(
         generator: G,
         media_store: M,
